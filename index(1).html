@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бриф на сборку воронки | Ксения Техспец</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #050505; 
+    --accent: #ff2a00;
+    --gold: #d4af37;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+  }
+
+  * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+  
+  body { 
+    background: var(--bg-page); 
+    background-image: 
+      radial-gradient(circle at 20% 10%, rgba(255, 42, 0, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255, 42, 0, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-main); 
+    margin: 0; 
+    padding: 40px 20px; 
+    line-height: 1.5; 
+  }
+  
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .pr-nav {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    padding-bottom: 24px; margin-bottom: 44px; border-bottom: 1px solid rgba(255, 42, 0, 0.3); gap: 16px;
+  }
+  .pr-logo { color: #fff !important; text-decoration: none !important; font-weight: 800; font-size: 16px; letter-spacing: 1.5px; }
+  .pr-logo span { color: var(--accent); text-shadow: 0 0 10px rgba(255, 42, 0, 0.6); }
+  .pr-back {
+    background: rgba(255, 42, 0, 0.14); border: 1px solid var(--accent); color: #fff !important;
+    text-decoration: none !important; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: 0.3s;
+  }
+  .pr-back:hover { background: var(--accent); box-shadow: 0 0 15px rgba(255, 42, 0, 0.5); }
+
+  .pr-label { color: var(--accent); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .pr-title { font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; margin: 0 0 14px 0; color: #fff; }
+  .pr-sub { font-size: 17px; color: var(--text-muted); max-width: 720px; margin: 0 0 48px 0; line-height: 1.5; }
+
+  .glass-card { 
+    background: rgba(20, 20, 20, 0.6); 
+    backdrop-filter: blur(18px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    border-radius: 20px; 
+    padding: 30px; 
+    margin-bottom: 30px; 
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  }
+  
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse 30px 6px at 92% 0%, rgba(255, 180, 150, 1), rgba(255, 42, 0, 0.8) 40%, transparent 100%),
+                radial-gradient(ellipse 20px 6px at 10% 0%, rgba(255, 100, 50, 0.9), rgba(255, 42, 0, 0.5) 50%, transparent 100%),
+                radial-gradient(ellipse 6px 40px at 0% 40%, rgba(255, 100, 50, 0.7), transparent 100%),
+                linear-gradient(90deg, transparent 5%, rgba(255, 100, 50, 0.6) 25%, rgba(255, 42, 0, 0.8) 50%, transparent 95%) top left/100% 1px no-repeat;
+  }
+  
+  .badge {
+    display: inline-block;
+    font-size: 13px; font-weight: 700;
+    color: #ff6a4d; background: rgba(255, 42, 0, 0.15); border: 1px solid rgba(255, 42, 0, 0.4);
+    padding: 6px 14px; border-radius: 8px; margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge-gold {
+    color: var(--gold); background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .field-group { margin-bottom: 24px; position: relative; z-index: 2; }
+  .field-label { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 15px; margin-bottom: 8px; color: #fff; }
+  .field-hint { font-size: 13px; color: #888; margin-bottom: 10px; display: block; }
+  
+  input[type="text"], textarea { 
+    width: 100%; 
+    background: rgba(0, 0, 0, 0.4); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    color: #fff; 
+    padding: 14px; 
+    border-radius: 10px; 
+    font-size: 14px; 
+    outline: none; 
+    transition: 0.3s; 
+  }
+  input[type="text"]:focus, textarea:focus { 
+    border-color: var(--accent); 
+    box-shadow: 0 0 10px rgba(255, 42, 0, 0.2);
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .btn { 
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; 
+    background: linear-gradient(90deg, var(--accent) 0%, #b81d00 100%);
+    color: #fff; border: none; padding: 16px 20px; border-radius: 12px; 
+    font-weight: 800; font-size: 16px; cursor: pointer; width: 100%; 
+    transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 0 22px rgba(255, 42, 0, 0.3); margin-top: 10px;
+    position: relative; z-index: 2;
+    text-decoration: none;
+  }
+  .btn:hover { box-shadow: 0 0 35px rgba(255, 42, 0, 0.6); transform: translateY(-2px); }
+  
+  .btn-outline { background: transparent; border: 1px solid var(--accent); color: #fff; margin-top: 12px; box-shadow: none; }
+  .btn-outline:hover { background: rgba(255, 42, 0, 0.1); }
+  
+  .result-box { display: none; }
+  .result-box textarea { min-height: 250px; font-family: monospace; font-size: 13px; color: #ff6a4d; }
+
+  .copy-hint {
+    background: rgba(255, 42, 0, 0.1);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    margin: 20px 0 10px 0;
+    font-size: 14px;
+    color: #fff;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .copy-hint strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .glass-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="pr-nav">
+    <a href="/tehspec-ksenia" class="pr-logo"><span>КСЕНИЯ</span> | ТЕХСПЕЦ</a>
+    <a href="https://t.me/lucshenas" target="_blank" class="pr-back">Рассчитать проект →</a>
+  </div>
+
+  <div class="pr-label">Подготовка к запуску</div>
+  <h1 class="pr-title">Бриф на сборку воронки</h1>
+  <p class="pr-sub">Ответьте на вопросы ниже своими словами. Это поможет мне точно понять вашу бизнес-логику и подготовить смету.</p>
+
+  <form id="clientForm" onsubmit="event.preventDefault(); buildSummary();">
+    
+    <div class="glass-card">
+      <span class="badge">Блок 1</span>
+      <h3 style="margin: 0 0 20px 0; font-size: 22px; position: relative; z-index: 2;">Точка входа и стратегия</h3>
+      <div id="block1"></div>
+    </div>
+
+    <div class="glass-card">
+      <span class="badge">Блок 2</span>
+      <h3 style="margin: 0 0 20px 0; font-size: 22px; position: relative; z-index: 2;">Логика касаний и контент</h3>
+      <div id="block2"></div>
+    </div>
+
+    <div class="glass-card">
+      <span class="badge">Блок 3</span>
+      <h3 style="margin: 0 0 20px 0; font-size: 22px; position: relative; z-index: 2;">Технические нюансы</h3>
+      <div id="block3"></div>
+    </div>
+
+    <div class="glass-card">
+      <span class="badge">Блок 4</span>
+      <h3 style="margin: 0 0 20px 0; font-size: 22px; position: relative; z-index: 2;">Продажи и аналитика</h3>
+      <div id="block4"></div>
+    </div>
+
+    <button type="submit" class="btn">✅ Собрать все ответы</button>
+  </form>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <div id="resultBox" class="glass-card result-box" style="margin-top: 30px;">
+    <span class="badge badge-gold">Готово</span>
+    <h3 style="margin: 0 0 20px 0; font-size: 22px; position: relative; z-index: 2;">Ваш бриф</h3>
+    
+    <div class="copy-hint">
+      <strong>Важно:</strong> Чтобы отправить заявку, сначала нажмите <b>«Скопировать текст»</b>, а затем кнопку <b>«Открыть чат»</b>. В открывшемся Telegram просто вставьте скопированный текст в поле сообщения.
+    </div>
+
+    <div class="field-label">Сформированный текст:</div>
+    <textarea id="summaryText" readonly></textarea>
+    
+    <button type="button" class="btn" style="margin-top: 16px; background: #fff; color: #000; box-shadow: none;" onclick="copySummary()">📋 Скопировать текст</button>
+    
+    <a id="tgDirectBtn" href="#" target="_blank" class="btn btn-outline">✈️ Открыть чат в Telegram</a>
+  </div>
+
+</div>
+
+<script>
+const TG_USERNAME = "lucshenas";
+
+// Вопросы строго по PDF, теперь с полями для ввода
+const QUESTIONS = [
+  // Блок 1
+  { block: 1, id: "q1", q: "Какой финальный продукт мы продаем?", h: "Опишите основной оффер" },
+  { block: 1, id: "q2", q: "Откуда придут люди?", h: "Трафик: холодный, база, соцсети..." },
+  { block: 1, id: "q3", q: "Метод регистрации", h: "Лендинг GC, внешняя форма или бот?" },
+  { block: 1, id: "q4", q: "Тип воронки", h: "Разовый запуск под дату или вечнозеленая?" },
+  { block: 1, id: "q5", q: "Нужна ли склейка профилей?", h: "Идентификация TG и ГК для аналитики" },
+
+  // Блок 2
+  { block: 2, id: "q6", q: "Мультиканальность", h: "Дублируем Email + TG или только один канал?" },
+  { block: 2, id: "q7", q: "Выдача лид-магнита", h: "Сразу после регистрации или через прогрев?" },
+  { block: 2, id: "q8", q: "Кто готовит контент?", h: "Есть ли у вас копирайтер/дизайнер?" },
+  { block: 2, id: "q9", q: "Дожимы", h: "Что шлем тем, кто не купил?" },
+  { block: 2, id: "q10", q: "Повторный заход", h: "Что если человек уже был в воронке?" },
+
+  // Блок 3
+  { block: 3, id: "q11", q: "Условия перехода (Триггеры)", h: "Время, клик по ссылке или событие?" },
+  { block: 3, id: "q12", q: "Сегментация на входе", h: "Нужен ли опрос/квиз в начале?" },
+  { block: 3, id: "q13", q: "Точки выхода", h: "Когда воронка должна замолчать?" },
+  { block: 3, id: "q14", q: "Геймификация", h: "Баллы, доп. поля или обычная воронка?" },
+  { block: 3, id: "q15", q: "Какой бот используем?", h: "Привязанный к ГК или внешний (Salebot/BotHelp)?" },
+
+  // Блок 4
+  { block: 4, id: "q16", q: "Где происходит оплата?", h: "Ссылка, форма внутри ГК или бот?" },
+  { block: 4, id: "q17", q: "Рассрочки", h: "Внутренние, банковские или не нужны?" },
+  { block: 4, id: "q18", q: "Частичная оплата", h: "Есть ли внесение части суммы?" },
+  { block: 4, id: "q19", q: "UTM-метки", h: "Какие параметры критично сохранить?" },
+  { block: 4, id: "q20", q: "Сроки запуска", h: "К какой дате нужно всё собрать?" }
+];
+
+function init() {
+  [1, 2, 3, 4].forEach(blockNum => {
+    const container = document.getElementById(`block${blockNum}`);
+    const blockQuestions = QUESTIONS.filter(q => q.block === blockNum);
+    
+    blockQuestions.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'field-group';
+      
+      let fieldHtml = `
+        <label class="field-label">${item.q}</label>
+        <span class="field-hint">${item.h}</span>
+        <textarea id="ans_${item.id}" placeholder="Напишите ваш ответ здесь..." style="min-height: 60px;"></textarea>
+      `;
+      
+      div.innerHTML = fieldHtml;
+      container.appendChild(div);
+    });
+  });
+}
+
+function buildSummary() {
+  let lines = [`📌 *БРИФ НА СБОРКУ ВОРОНКИ*`, ''];
+  
+  [1, 2, 3, 4].forEach(blockNum => {
+    lines.push(`*--- БЛОК ${blockNum} ---*`);
+    const blockQuestions = QUESTIONS.filter(q => q.block === blockNum);
+    
+    blockQuestions.forEach((item) => {
+      const answer = document.getElementById(`ans_${item.id}`).value.trim();
+      
+      lines.push(`*${item.q}*`);
+      lines.push(answer ? answer : '— (не указано)');
+      lines.push('');
+    });
+  });
+
+  const text = lines.join('\n');
+  document.getElementById('summaryText').value = text;
+  
+  document.getElementById('resultBox').style.display = 'block';
+
+  const tgBtn = document.getElementById('tgDirectBtn');
+  tgBtn.href = `https://t.me/${TG_USERNAME}`; 
+  
+  document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copySummary() {
+  const area = document.getElementById('summaryText');
+  area.select();
+  navigator.clipboard.writeText(area.value);
+  alert('✅ Текст скопирован!\n\nТеперь нажмите кнопку "Открыть чат в Telegram", вставьте текст в поле ввода и отправьте сообщение.');
+}
+
+init();
+</script>
+</body>
+</html>
